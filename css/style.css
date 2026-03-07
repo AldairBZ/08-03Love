@@ -1,0 +1,200 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+
+  font-family: "Playfair Display", serif;
+
+  background: linear-gradient(120deg, #3c0f18, #5c1b2c);
+
+  overflow: hidden;
+}
+
+/* canvas */
+
+#fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 0;
+}
+
+/* overlay vino */
+
+#overlay {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(120, 20, 40, 0.55);
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  transition: 0.3s;
+}
+
+body:hover #overlay {
+  background: rgba(120, 20, 40, 0.25);
+}
+
+/* boton */
+
+#abrirCarta {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 5;
+}
+
+#abrirCarta button {
+  background: #fff;
+
+  border: none;
+
+  padding: 15px 40px;
+
+  border-radius: 20px;
+
+  font-family: "Dancing Script", cursive;
+
+  font-size: 28px;
+
+  cursor: pointer;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+
+  transition: 0.3s;
+}
+
+#abrirCarta button:hover {
+  transform: scale(1.1);
+}
+
+/* carta */
+
+#marco {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%) scale(0);
+
+  width: 90%;
+  max-width: 650px;
+
+  max-height: 80vh;
+
+  padding: 50px;
+
+  background: #ffffff;
+
+  border-radius: 25px;
+
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+
+  overflow-y: auto;
+
+  z-index: 4;
+
+  opacity: 0;
+
+  transition: 0.8s;
+}
+
+/* visible */
+
+#marco.visible {
+  transform: translate(-50%, -50%) scale(1);
+
+  opacity: 1;
+}
+
+/* PIN REAL */
+
+.pin {
+  position: absolute;
+
+  top: -20px;
+  right: 30px;
+
+  width: 50px;
+  height: 50px;
+
+  background: url("../img/pin.png");
+
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  z-index: 10;
+}
+
+/* carta texto */
+
+#carta {
+  color: #333;
+
+  line-height: 1.9;
+
+  font-size: 17px;
+}
+
+#carta p {
+  margin-bottom: 18px;
+}
+
+/* firma */
+
+.nombre {
+  font-size: 22px;
+
+  color: #8b5cf6;
+
+  font-weight: bold;
+}
+
+/* firma layout */
+
+.firma {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-top: 40px;
+}
+
+/* osito */
+
+#personaje {
+  width: 200px;
+  height: 200px;
+}
+
+/* scrollbar */
+
+#marco::-webkit-scrollbar {
+  width: 6px;
+}
+
+#marco::-webkit-scrollbar-thumb {
+  background: #8b5cf6;
+
+  border-radius: 3px;
+}
